@@ -1,0 +1,8 @@
+SERVICE CATALOGUE UPDATE
+Copy services.html, services.css, js/services.js and data/*.json into the root of your existing portfolio repository, preserving folders. Keep existing style.css, pricing.html, assets and projects.
+The included index.html is based on the original V1 website. Back up your current homepage before replacing it; if you have made changes, merge only the services section and the two head tags instead.
+Use your own latest locally exported JSON files if different from these samples.
+Preview from the repository root: python -m http.server 8000
+Open http://localhost:8000/services.html and http://localhost:8000/index.html (not file://).
+Commit and push through GitHub Desktop after checking. Future changes: run export script, copy both JSON files into data/, review and push.
+The existing pricing calculator is unchanged; its internal calculation rules are not connected to these JSON files yet.

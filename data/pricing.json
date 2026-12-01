@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "currency": "VND",
+  "services": [
+    {
+      "service_id": "S01",
+      "tiers": [
+        {
+          "id": "S01-T01",
+          "name": "Basic",
+          "price": 1500000,
+          "scope_summary": "Reporting and KPI assessment"
+        },
+        {
+          "id": "S01-T02",
+          "name": "Standard",
+          "price": 2000000,
+          "scope_summary": "Reporting, KPI and data assessment"
+        },
+        {
+          "id": "S01-T03",
+          "name": "Comprehensive",
+          "price": 3000000,
+          "scope_summary": "Full assessment and roadmap"
+        }
+      ]
+    },
+    {
+      "service_id": "S02",
+      "tiers": [
+        {
+          "id": "S02-T01",
+          "name": "Basic",
+          "price": 5000000,
+          "scope_summary": "1 source, 2 pages, 8 KPIs"
+        },
+        {
+          "id": "S02-T02",
+          "name": "Standard",
+          "price": 7500000,
+          "scope_summary": "2 sources, 3 pages, 12 KPIs"
+        },
+        {
+          "id": "S02-T03",
+          "name": "Professional",
+          "price": 10000000,
+          "scope_summary": "3 sources, 3 pages, 15 KPIs"
+        }
+      ]
+    },
+    {
+      "service_id": "S03",
+      "tiers": [
+        {
+          "id": "S03-T01",
+          "name": "Basic",
+          "price": 12000000,
+          "scope_summary": "One framework, 4 pages"
+        },
+        {
+          "id": "S03-T02",
+          "name": "Standard",
+          "price": 18000000,
+          "scope_summary": "Advanced logic, 5–6 pages, scenarios"
+        },
+        {
+          "id": "S03-T03",
+          "name": "Professional",
+          "price": 25000000,
+          "scope_summary": "Integrated decision model, up to 7 pages, sensitivity"
+        }
+      ]
+    },
+    {
+      "service_id": "S04",
+      "tiers": [
+        {
+          "id": "S04-T01",
+          "name": "Essential",
+          "price": 3000000,
+          "scope_summary": "6 hours, 1 solution"
+        },
+        {
+          "id": "S04-T02",
+          "name": "Standard",
+          "price": 4500000,
+          "scope_summary": "9 hours, up to 2 solutions"
+        },
+        {
+          "id": "S04-T03",
+          "name": "Professional",
+          "price": 6000000,
+          "scope_summary": "12 hours, up to 3 solutions"
+        }
+      ]
+    }
+  ]
+}

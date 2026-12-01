@@ -1,0 +1,27 @@
+(() => {
+  'use strict';
+  const root = document.getElementById('service-cards');
+  const status = document.getElementById('service-status');
+  if (!root) return;
+  const detail = root.dataset.mode === 'detail';
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
+  const money = n => { if(typeof n !== 'number' || !Number.isFinite(n) || n<0) throw Error('Invalid price'); return new Intl.NumberFormat('en-US').format(n)+' VND'; };
+  const load = async name => {const r=await fetch('data/'+name,{cache:'no-cache'});if(!r.ok)throw Error('Unable to load '+name);return r.json();};
+  async function render(){
+    const [catalog,pricing]=await Promise.all([load('services.json'),load('pricing.json')]);
+    if(catalog.currency!=='VND'||pricing.currency!=='VND'||catalog.version!==pricing.version)throw Error('Inconsistent catalogue');
+    const map=new Map(pricing.services.map(p=>[p.service_id,p.tiers]));
+    const fragment=document.createDocumentFragment();
+    for(const s of catalog.services){
+      const tiers=map.get(s.id); if(!tiers?.length||Math.min(...tiers.map(t=>t.price))!==s.starting_price)throw Error('Inconsistent tier pricing');
+      const card=el('article','card service-card');card.id='package-'+s.id;
+      const body=el('div','body');card.append(body);
+      body.append(el('div','eyebrow',s.category),el('h3','',s.name),el('p','muted',s.description),el('div','note','Starting from'),el('div','service-price',money(s.starting_price)),el('p','note','Per '+s.pricing_unit+' · '+s.timeline));
+      if(detail){for(const t of tiers){const row=el('div','service-tier');row.append(el('strong','',t.name),el('div','service-tier-price',money(t.price)+' / '+s.pricing_unit),el('p','muted',t.scope_summary));body.append(row);}}
+      const actions=el('div','actions');const a=el('a','btn',detail?'Discuss this service':'View package details');a.href=detail?'https://www.linkedin.com/in/viet-hai-ngo/':'services.html#package-'+encodeURIComponent(s.id);actions.append(a);body.append(actions);fragment.append(card);
+    }
+    root.replaceChildren(fragment);if(status)status.textContent=catalog.services.length?'':'No services currently listed.';
+    if(detail&&location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}
+  }
+  render().catch(err=>{console.error(err);if(status)status.textContent='The service catalogue is temporarily unavailable. Please contact me through LinkedIn for current pricing.';});
+})();

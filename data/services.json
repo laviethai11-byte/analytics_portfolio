@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "currency": "VND",
+  "services": [
+    {
+      "id": "S01",
+      "name": "Analytics Health Check",
+      "category": "Assess",
+      "starting_price": 1500000,
+      "pricing_unit": "engagement",
+      "timeline": "3–5 business days",
+      "description": "Assess reporting capabilities and identify improvement opportunities."
+    },
+    {
+      "id": "S02",
+      "name": "Business Performance Dashboard",
+      "category": "Build",
+      "starting_price": 5000000,
+      "pricing_unit": "project",
+      "timeline": "2–4 weeks",
+      "description": "Transform fragmented data into reliable business performance dashboards."
+    },
+    {
+      "id": "S03",
+      "name": "Advanced Analytics & Decision Support",
+      "category": "Optimize",
+      "starting_price": 12000000,
+      "pricing_unit": "project",
+      "timeline": "4–8 weeks",
+      "description": "Develop analytical solutions for complex business decisions and optimization."
+    },
+    {
+      "id": "S04",
+      "name": "Monthly Analytics Support",
+      "category": "Maintain",
+      "starting_price": 3000000,
+      "pricing_unit": "month",
+      "timeline": "Recurring",
+      "description": "Maintain existing analytics solutions and support continuous improvement."
+    }
+  ]
+}
