@@ -94,5 +94,43 @@
         }
       ]
     }
-  ]
+  ],
+  "custom_project": {
+    "billable_hour_rate": 460000,
+    "payment_milestones": [
+      {
+        "label": "Kickoff",
+        "percent": 30.0
+      },
+      {
+        "label": "UAT ready",
+        "percent": 40.0
+      },
+      {
+        "label": "Acceptance",
+        "percent": 30.0
+      }
+    ],
+    "estimation_rules": {
+      "EST01": 2.0,
+      "EST02": 0.15,
+      "EST03": 2.0,
+      "EST04": 3.0,
+      "EST05": 0.25,
+      "EST06": 2.0,
+      "EST07": 2.0,
+      "EST08": 2.0,
+      "EST09": 1.0,
+      "READY1": 1.0,
+      "READY2": 1.5,
+      "READY3": 2.0,
+      "COMPLEX1": 1.0,
+      "COMPLEX2": 1.5,
+      "COMPLEX3": 2.5,
+      "DOC1": 1.0,
+      "DOC2": 2.0,
+      "DOC3": 3.0,
+      "ROUND": 100000.0
+    }
+  }
 }
