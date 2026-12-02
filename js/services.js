@@ -29,9 +29,9 @@
       if(detail){for(const t of tiers){const row=el('div','service-tier');row.append(el('strong','',t.name),el('div','service-tier-price',money(t.price)+' / '+Site.t(s.pricing_unit)),el('p','muted',t.scope_summary));body.append(row);}}
       const actions=el('div','actions');const a=el('a','btn',detail?'Discuss this service':'View package details');a.href=detail?'https://www.linkedin.com/in/viet-hai-ngo/':'services.html#package-'+encodeURIComponent(s.id);actions.append(a);body.append(actions);fragment.append(card);
     }
-    root.replaceChildren(fragment);if(status)status.textContent=catalog.services.length?'':Site.t('No services currently listed.');
+    root.replaceChildren(fragment);if(status){status.removeAttribute("data-i18n");status.hidden=!!catalog.services.length;status.textContent=catalog.services.length?'':Site.t('No services currently listed.');}
     if(detail&&location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}
   }
-  const refresh=()=>render().catch(err=>{console.error(err);if(status)status.textContent=Site.t('The service catalogue is temporarily unavailable. Please contact me through LinkedIn for current pricing.');});
+  const refresh=()=>render().catch(err=>{console.error(err);if(status){status.hidden=false;status.textContent=Site.t('The service catalogue is temporarily unavailable. Please contact me through LinkedIn for current pricing.');}});
   document.addEventListener('sitepreferences',refresh);refresh();
 })();
