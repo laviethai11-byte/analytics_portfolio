@@ -2,7 +2,7 @@
  const ID='G-L38MQJR9G3', KEY='portfolio-analytics-consent-v43', CLARITY='zouhugcv3g';
  let consent='unset', started=false; try{consent=localStorage.getItem(KEY)||'unset'}catch{}
  const page=location.pathname.endsWith('/')?'index.html':location.pathname.split('/').pop();
- const allowedPages=['index.html','services.html','pricing.html','ecommerce.html','make-or-buy.html','retail-finance.html'];
+ const allowedPages=['index.html','assessment.html','services.html','pricing.html','ecommerce.html','make-or-buy.html','retail-finance.html'];
  if(!allowedPages.includes(page))return;
  function track(name,params={}){if(consent==='yes'&&started)window.gtag('event',name,params)}
  function startClarity(){
