@@ -27,7 +27,7 @@
       if(challenge){body.append(el('div','eyebrow','Your business challenge'),el('h3','challenge-question',challenge[0]),el('p','muted',challenge[1]),el('div','eyebrow solution-label','Recommended solution'));}
       body.append(el(challenge?'h4':'h3','solution-name',s.name),el('p','muted',s.description),el('div','note','Starting from'),el('div','service-price',money(s.starting_price)),el('p','note',Site.t('Per ')+Site.t(s.pricing_unit)+' · '+Site.t(s.timeline)));
       if(detail){for(const t of tiers){const row=el('div','service-tier');row.append(el('strong','',t.name),el('div','service-tier-price',money(t.price)+' / '+Site.t(s.pricing_unit)),el('p','muted',t.scope_summary));body.append(row);}}
-      const actions=el('div','actions');const a=el('a','btn',detail?'Discuss this service':'View package details');a.href=detail?'https://www.linkedin.com/in/viet-hai-ngo/':'services.html#package-'+encodeURIComponent(s.id);actions.append(a);body.append(actions);fragment.append(card);
+      const actions=el('div','actions');const a=el('a','btn',detail?'Discuss your project':'View package details');a.href=detail?'https://www.linkedin.com/in/viet-hai-ngo/':'services.html#package-'+encodeURIComponent(s.id);actions.append(a);body.append(actions);fragment.append(card);
     }
     root.replaceChildren(fragment);if(status){status.removeAttribute("data-i18n");status.hidden=!!catalog.services.length;status.textContent=catalog.services.length?'':Site.t('No services currently listed.');}
     if(detail&&location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}
