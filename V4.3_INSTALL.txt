@@ -1,0 +1,1 @@
+Apply over working V4.2 only. Back up files. Replace six HTML pages and js/analytics.js. No pricing or data changes. Consent is renewed. In Clarity settings select Strict masking and review consent settings before testing. Test decline, allow, withdrawal and GA4 Realtime. Do not add a second tracking snippet. Browser tests pending.
