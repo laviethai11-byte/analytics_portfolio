@@ -1,0 +1,1 @@
+Extract into existing repository root. Commit and push. No .git or pricing data included. Accept analytics on live site, check GA4 Realtime. Decline prevents tag loading on new page; withdrawal disables tracking and attempts to clear GA cookies. Events are interaction signals, not confirmed leads. Review privacy obligations and enhanced measurement settings before public launch.
