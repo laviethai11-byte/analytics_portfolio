@@ -15,3 +15,32 @@ window.Site = (()=>{
  function change(){try{localStorage.setItem('analytics-v4',JSON.stringify(state))}catch{}apply();note.textContent=t('Indicative conversion only; not a live rate.');document.dispatchEvent(new Event('sitepreferences'));}
  l.onchange=()=>{state.lang=l.value;sync();change()};c.onchange=()=>{state.currency=c.value;sync();change()};r.oninput=()=>{const raw=r.value.trim();const v=Number(raw);if(!/^\d+(?:\.\d+)?$/.test(raw)||!Number.isFinite(v)||v<=0){r.setAttribute('aria-invalid','true');note.textContent=t('Enter a positive exchange rate. Previous valid rate retained.');return;}state.rate=v;r.setAttribute('aria-invalid','false');change()};$('siteReset').onclick=()=>{state={...defaults};sync();change()};sync();apply();return {t,money,fx};
 })();
+
+// Dismiss preferences outside the menu; keep native controls interactive.
+(() => {
+  const menu = document.querySelector('.preferences-menu');
+  if (!menu) return;
+  const panel = menu.querySelector('.preferences');
+  const summary = menu.querySelector('summary');
+  function position() {
+    if (!menu.open) return;
+    panel.style.left = '0px';
+    panel.style.right = 'auto';
+    const rect = panel.getBoundingClientRect();
+    const anchor = menu.getBoundingClientRect();
+    const viewport = document.documentElement.clientWidth;
+    const left = Math.max(12, Math.min(anchor.right - rect.width, viewport - rect.width - 12));
+    panel.style.left = `${left - anchor.left}px`;
+  }
+  menu.addEventListener('toggle', position);
+  window.addEventListener('resize', position);
+  document.addEventListener('click', event => {
+    if (menu.open && !event.composedPath().includes(menu)) menu.open = false;
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      summary.focus();
+    }
+  });
+})();
