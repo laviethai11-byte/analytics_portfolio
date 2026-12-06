@@ -8,10 +8,10 @@
   const money = Site.money;
   const load = async name => {const r=await fetch('data/'+name,{cache:'no-cache'});if(!r.ok)throw Error('Unable to load '+name);return r.json();};
   const challenges = {
-    S01: ["Not sure whether your current reports are delivering real business value?", "Identify gaps in reporting, data quality and performance measurement."],
-    S02: ["Spending too much time preparing reports instead of analyzing them?", "Automate reporting and consolidate business performance into one dashboard."],
-    S03: ["Have plenty of data but still struggle to make confident business decisions?", "Understand profitability, evaluate alternatives and explore business scenarios."],
-    S04: ["Already have dashboards but lack the resources to maintain and improve them?", "Keep your analytics solutions reliable and aligned with evolving business needs."]
+    S01: ["Not sure if you can trust your business reports?", "Identify gaps in reporting, data quality and performance measurement."],
+    S02: ["Still spending hours every week preparing Excel reports?", "Automate reporting and consolidate business performance into one dashboard."],
+    S03: ["Struggling to decide which products, customers or investments are profitable?", "Understand profitability, evaluate alternatives and explore business scenarios."],
+    S04: ["Already have dashboards but nobody to maintain them?", "Keep your analytics solutions reliable and aligned with evolving business needs."]
   };
   const data=Promise.all([load('services.json'),load('pricing.json')]);
   async function render(){
